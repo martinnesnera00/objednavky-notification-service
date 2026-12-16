@@ -1,7 +1,10 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
+from app.db import is_db_up
 
 router = APIRouter()
 
 @router.get("/health")
-async def health():
-    return {"status": "ok"}
+def health():
+    if is_db_up():
+        return {"status": "ok"}
+    raise HTTPException(503, "Database is not available")
