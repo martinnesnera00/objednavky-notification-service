@@ -3,9 +3,9 @@ import logging
 from sqlalchemy import create_engine, text
 from sqlalchemy.exc import SQLAlchemyError
 
-from app.config import settings
+from app.config import get_database_settings
 
-engine = create_engine(settings.database_url, connect_args={"connect_timeout": 5})
+engine = create_engine(get_database_settings().url, connect_args={"connect_timeout": 5})
 
 logger = logging.getLogger(__name__)
 

@@ -1,9 +1,23 @@
+from functools import lru_cache
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env")
+class DatabaseSettings(BaseSettings):
+    model_config = SettingsConfigDict(env_prefix="DATABASE_",env_file=".env",extra="ignore")
 
-    database_url: str
+    url: str
+
+class KafkaSettings(BaseSettings):
+    model_config = SettingsConfigDict(env_prefix="KAFKA_",env_file=".env",extra="ignore")
+
+    bootstrap_servers: str
+    group_id: str
 
 
-settings = Settings()
+@lru_cache
+def get_database_settings() -> DatabaseSettings:
+    return DatabaseSettings()
+
+@lru_cache
+def get_kafka_settings() -> KafkaSettings:
+    return KafkaSettings()
