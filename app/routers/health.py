@@ -10,5 +10,5 @@ def ready():
     raise HTTPException(503, "Database is not available at the moment")
 
 @router.get("/live")
-def live():
+async def live():
     return {"status": "ok"}
