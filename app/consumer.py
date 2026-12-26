@@ -1,12 +1,14 @@
 import logging
 import signal
 import threading
+from pathlib import Path
 
 from confluent_kafka import Consumer
 
 from app.config import get_kafka_settings
 
 TOPIC = 'orders'
+HEARTBEAT = Path("/tmp/heartbeat")
 
 logger = logging.getLogger(__name__)
 stop = threading.Event()
@@ -32,6 +34,7 @@ def main():
         consumer.subscribe([TOPIC])
 
         while not stop.is_set():
+            HEARTBEAT.touch()
             msg = consumer.poll(timeout=1.0)
             if msg is None:
                 continue
